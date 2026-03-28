@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulário de Eventos</title>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=DTReAixR-NJJb7ONq8D7TLY1mf12VAhQfMqrlQsNCl9BiPq5RTkeO_q-Ab0wUcZex9BSMzccioI3LWRTjBe_K7Xmo8bUla-hrif0arD7rBwvO8En6i9vuCdZDTu-emjtqJUKJmKnOeWinTu3vppFp3XkrK1CYANv2eL6u5UnUDQm3y17jY9j-lJV4AcLTFtpDnhn6lva9-ihj09axaGkVEWPQgTRT-M9hXmIr5BvZPCNNC1faSIu0cnThSfVaAOfWKmJ86V8sjIMxcXudrMDYg" charset="UTF-8"></script><style>
+    :root{
+      --bg:#f4f7fb; --card:#ffffff; --primary:#1f4e78; --accent:#dbe9f6; --border:#d7e0ea; --text:#1d2a33;
+      --ok:#1e8e3e; --muted:#667784; --danger:#b42318;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px}
+    .hero{background:linear-gradient(135deg,var(--primary),#356d9c);color:#fff;border-radius:20px;padding:24px 28px;box-shadow:0 10px 30px rgba(31,78,120,.15)}
+    .hero h1{margin:0 0 8px;font-size:28px}
+    .hero p{margin:0;opacity:.95}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:20px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
+    .card h2{margin:0 0 16px;font-size:20px}
+    form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .field{display:flex;flex-direction:column;gap:6px}
+    .field.full{grid-column:1/-1}
+    label{font-weight:700;font-size:14px}
+    input,select,button,textarea{font:inherit}
+    input,select{padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;outline:none}
+    input:focus,select:focus{border-color:#7ba7cf;box-shadow:0 0 0 3px rgba(31,78,120,.12)}
+    .hint{font-size:12px;color:var(--muted)}
+    .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .metric{background:var(--accent);border-radius:14px;padding:14px}
+    .metric strong{display:block;font-size:12px;color:#26445c;margin-bottom:6px;text-transform:uppercase}
+    .metric span{font-size:22px;font-weight:700}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    button{border:none;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}
+    .primary{background:var(--primary);color:#fff}
+    .secondary{background:#eef3f8;color:#17364f}
+    .danger{background:#fdecec;color:var(--danger)}
+    table{width:100%;border-collapse:collapse;margin-top:14px}
+    th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}
+    th{background:#f8fafc;position:sticky;top:0}
+    .table-wrap{max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:14px}
+    .badge{display:inline-block;background:#edf7ee;color:var(--ok);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .muted{color:var(--muted)}
+    .footer-note{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.5}
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      form{grid-template-columns:1fr}
+      .summary{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Formulário de Cadastro de Eventos</h1>
+      <p>Interface pronta para registrar eventos e gerar uma base compatível com a aba <strong>Banco de Dados</strong> da planilha.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Novo lançamento</h2>
+        <form id="eventForm">
+          <div class="field">
+            <label for="data">Data</label>
+            <input type="date" id="data" required />
+          </div>
+
+          <div class="field">
+            <label for="artista">Artista</label>
+            <input type="text" id="artista" placeholder="Nome do artista" required />
+          </div>
+
+          <div class="field">
+            <label for="genero">Gênero</label>
+            <select id="genero" required>
+              <option value="">Selecione</option>
+              <option>MPB</option><option>Samba</option><option>Pagode</option><option>Sertanejo</option>
+              <option>Forró</option><option>Rock</option><option>Pop</option><option>Jazz</option>
+              <option>Blues</option><option>Eletrônico</option><option>Funk</option><option>Rap/Hip-Hop</option>
+              <option>Reggae</option><option>Instrumental</option><option>Axé</option><option>Gospel</option><option>Outro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cache">Cachê (R$)</label>
+            <input type="number" id="cache" min="0" step="0.01" placeholder="0,00" required />
+          </div>
+
+          <div class="field">
+            <label for="couvert">Couvert (R$)</label>
+            <input type="number" id="couvert" min="0" step="0.01" placeholder="0,00" value="0" />
+          </div>
+
+          <div class="field">
+            <label for="arrecadado">Arrecadado (R$)</label>
+            <input type="number" id="arrecadado" min="0" step="0.01" placeholder="0,00" value="0" />
+          </div>
+
+          <div class="field">
+            <label for="cortesia">Cortesia</label>
+            <input type="number" id="cortesia" min="0" step="1" placeholder="0" value="0" />
+          </div>
+
+          <div class="field">
+            <label>Receita total</label>
+            <input type="text" id="receitaTotal" readonly />
+            <span class="hint">Calculado automaticamente: couvert + arrecadado</span>
+          </div>
+
+          <div class="field full">
+            <label>Resultado</label>
+            <input type="text" id="resultado" readonly />
+            <span class="hint">Calculado automaticamente: receita total - cachê</span>
+          </div>
+
+          <div class="actions full">
+            <button type="submit" class="primary">Adicionar ao banco</button>
+            <button type="button" class="secondary" id="exportCsv">Exportar CSV</button>
+            <button type="button" class="secondary" id="copyTable">Copiar tabela</button>
+            <button type="button" class="danger" id="clearData">Limpar base</button>
+          </div>
+        </form>
+
+        <div class="footer-note">
+          Use o botão <strong>Exportar CSV</strong> para gerar um arquivo pronto para importar ou colar na aba <strong>Banco de Dados</strong> da planilha Excel.
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2>Resumo rápido <span class="badge">Banco local</span></h2>
+        <div class="summary">
+          <div class="metric">
+            <strong>Registros</strong>
+            <span id="totalRegistros">0</span>
+          </div>
+          <div class="metric">
+            <strong>Receita total</strong>
+            <span id="kpiReceita">R$ 0,00</span>
+          </div>
+          <div class="metric">
+            <strong>Cachê total</strong>
+            <span id="kpiCache">R$ 0,00</span>
+          </div>
+          <div class="metric">
+            <strong>Resultado total</strong>
+            <span id="kpiResultado">R$ 0,00</span>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <strong>Fluxo recomendado:</strong><br>
+          1. Preencher o formulário.<br>
+          2. Adicionar os lançamentos.<br>
+          3. Exportar CSV.<br>
+          4. Importar ou colar os dados na aba <strong>Banco de Dados</strong> da planilha.
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:20px">
+      <h2>Banco de dados gerado</h2>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Artista</th>
+              <th>Gênero</th>
+              <th>Cachê (R$)</th>
+              <th>Couvert (R$)</th>
+              <th>Arrecadado (R$)</th>
+              <th>Cortesia</th>
+              <th>Receita Total (R$)</th>
+              <th>Resultado (R$)</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="footer-note muted">Os dados ficam salvos no navegador por armazenamento local.</div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'banco_eventos_profissional';
+    const form = document.getElementById('eventForm');
+    const tbody = document.querySelector('#dataTable tbody');
+    const fields = {
+      data: document.getElementById('data'),
+      artista: document.getElementById('artista'),
+      genero: document.getElementById('genero'),
+      cache: document.getElementById('cache'),
+      couvert: document.getElementById('couvert'),
+      arrecadado: document.getElementById('arrecadado'),
+      cortesia: document.getElementById('cortesia'),
+      receitaTotal: document.getElementById('receitaTotal'),
+      resultado: document.getElementById('resultado')
+    };
+
+    function moeda(valor){
+      return Number(valor || 0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    }
+    function toNumber(v){ return Number(v || 0); }
+    function calcular(){
+      const receita = toNumber(fields.couvert.value) + toNumber(fields.arrecadado.value);
+      const resultado = receita - toNumber(fields.cache.value);
+      fields.receitaTotal.value = moeda(receita);
+      fields.resultado.value = moeda(resultado);
+      fields.resultado.style.color = resultado < 0 ? '#b42318' : '#1d2a33';
+    }
+    ['cache','couvert','arrecadado'].forEach(id=>fields[id].addEventListener('input', calcular));
+    calcular();
+
+    function getData(){
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+      catch { return []; }
+    }
+    function saveData(data){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+    function formatDateBR(iso){
+      if(!iso) return '';
+      const [y,m,d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+    function render(){
+      const data = getData();
+      tbody.innerHTML = '';
+      let totalReceita = 0, totalCache = 0, totalResultado = 0;
+
+      data.forEach((row, index)=>{
+        totalReceita += row.receitaTotal;
+        totalCache += row.cache;
+        totalResultado += row.resultado;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${formatDateBR(row.data)}</td>
+          <td>${row.artista}</td>
+          <td>${row.genero}</td>
+          <td>${moeda(row.cache)}</td>
+          <td>${moeda(row.couvert)}</td>
+          <td>${moeda(row.arrecadado)}</td>
+          <td>${row.cortesia}</td>
+          <td>${moeda(row.receitaTotal)}</td>
+          <td style="color:${row.resultado < 0 ? '#b42318' : '#1d2a33'}">${moeda(row.resultado)}</td>
+          <td><button class="danger" data-index="${index}" style="padding:8px 10px">Excluir</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('totalRegistros').textContent = data.length;
+      document.getElementById('kpiReceita').textContent = moeda(totalReceita);
+      document.getElementById('kpiCache').textContent = moeda(totalCache);
+      document.getElementById('kpiResultado').textContent = moeda(totalResultado);
+
+      document.querySelectorAll('[data-index]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const idx = Number(btn.dataset.index);
+          const rows = getData();
+          rows.splice(idx,1);
+          saveData(rows);
+          render();
+        });
+      });
+    }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const receitaTotal = toNumber(fields.couvert.value) + toNumber(fields.arrecadado.value);
+      const resultado = receitaTotal - toNumber(fields.cache.value);
+      const rows = getData();
+      rows.push({
+        data: fields.data.value,
+        artista: fields.artista.value.trim(),
+        genero: fields.genero.value,
+        cache: toNumber(fields.cache.value),
+        couvert: toNumber(fields.couvert.value),
+        arrecadado: toNumber(fields.arrecadado.value),
+        cortesia: parseInt(fields.cortesia.value || '0', 10),
+        receitaTotal,
+        resultado
+      });
+      saveData(rows);
+      form.reset();
+      fields.couvert.value = 0;
+      fields.arrecadado.value = 0;
+      fields.cortesia.value = 0;
+      calcular();
+      render();
+    });
+
+    document.getElementById('exportCsv').addEventListener('click', ()=>{
+      const rows = getData();
+      const header = ['DATA','ARTISTA','GÊNERO','CACHÊ (R$)','COUVERT (R$)','ARRECADADO (R$)','CORTESIA','RECEITA TOTAL (R$)','RESULTADO (R$)'];
+      const lines = [header.join(';')];
+      rows.forEach(r=>{
+        lines.push([
+          formatDateBR(r.data),
+          r.artista,
+          r.genero,
+          r.cache.toFixed(2).replace('.',','),
+          r.couvert.toFixed(2).replace('.',','),
+          r.arrecadado.toFixed(2).replace('.',','),
+          r.cortesia,
+          r.receitaTotal.toFixed(2).replace('.',','),
+          r.resultado.toFixed(2).replace('.',',')
+        ].map(v => `"${String(v).replaceAll('"','""')}"`).join(';'));
+      });
+      const blob = new Blob(["\ufeff" + lines.join('\n')], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'banco_de_dados_eventos.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('copyTable').addEventListener('click', async ()=>{
+      const rows = getData();
+      const header = ['DATA','ARTISTA','GÊNERO','CACHÊ (R$)','COUVERT (R$)','ARRECADADO (R$)','CORTESIA','RECEITA TOTAL (R$)','RESULTADO (R$)'];
+      const text = [header.join('\t')].concat(rows.map(r => [
+        formatDateBR(r.data), r.artista, r.genero, r.cache, r.couvert, r.arrecadado, r.cortesia, r.receitaTotal, r.resultado
+      ].join('\t'))).join('\n');
+      await navigator.clipboard.writeText(text);
+      alert('Tabela copiada. Agora você pode colar na aba Banco de Dados da planilha.');
+    });
+
+    document.getElementById('clearData').addEventListener('click', ()=>{
+      if(confirm('Deseja apagar todos os registros salvos neste navegador?')){
+        localStorage.removeItem(STORAGE_KEY);
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
